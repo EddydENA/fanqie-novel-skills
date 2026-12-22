@@ -1,0 +1,27 @@
+{
+  "name": "fanqie-novel-skills",
+  "version": "1.0.0",
+  "description": "面向中文网文（番茄风格长篇连载与短故事）的 AI 写作、长篇架构与五层自查审稿 Agent Skills 套件",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EddydENA/fanqie-novel-skills.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint:sample": "node skills/fanqie-review/scripts/fanqie-lint.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-writing",
+    "chinese-novel",
+    "web-fiction",
+    "fanqie",
+    "claude-code",
+    "antigravity"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
