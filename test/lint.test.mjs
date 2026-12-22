@@ -15,7 +15,7 @@ const SKILLS_ROOT = path.join(REPO_ROOT, 'skills');
 const LINT_SCRIPT = path.join(SKILLS_ROOT, 'fanqie-review', 'scripts', 'fanqie-lint.mjs');
 
 test('所有技能均包含合法 YAML frontmatter 且内部相对链接无死链', () => {
-  const expectedSkills = ['fanqie-plan', 'fanqie-write', 'fanqie-review'];
+  const expectedSkills = ['fanqie-plan', 'fanqie-write', 'fanqie-review', 'fanqie-genre'];
   for (const name of expectedSkills) {
     const skillMd = path.join(SKILLS_ROOT, name, 'SKILL.md');
     assert.ok(fs.existsSync(skillMd), `缺少 ${skillMd}`);
