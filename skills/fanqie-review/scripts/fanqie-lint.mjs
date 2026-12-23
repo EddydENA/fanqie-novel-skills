@@ -104,6 +104,7 @@ function lintText(filePath, rawText) {
     longSentence30: 0,
     longSentence50: 0,
     notButCount: 0,
+    coincidenceCount: 0,
     emotionAdverbCount: 0,
     pronounRiskParas: 0,
   };
@@ -203,6 +204,12 @@ function lintText(filePath, rawText) {
     if (/(?:在这个世界上|这片大陆|所谓[^，。]{1,10}(?:就是|是指)|众所周知)/.test(text)) {
       pushFinding(isOpening ? 'P1' : 'P2', 'T13_INFO_DUMP', '疑似设定科普糊脸句式', lineNo, text, '遵循“用到才讲”，将设定拆入行动、冲突或自然对话');
     }
+
+    // 巧合推进词计数（用于汇总预警“巧合推主线”）
+    const coinMatch = text.match(/(?:恰好|碰巧|正巧|恰巧|巧合的是|好巧不巧|竟刚好)/g);
+    if (coinMatch) {
+      metrics.coincidenceCount += coinMatch.length;
+    }
   }
 
   // --- 全局/结构性检测 ---
@@ -263,6 +270,9 @@ function lintText(filePath, rawText) {
     }
     if (metrics.notButCount >= 3) {
       pushFinding('P2', 'S07_NOT_BUT_OVERALL', `单章“不是…而是…”重复${metrics.notButCount}次`, 0, '', '改写重复模板句式，提升文风自然度');
+    }
+    if (metrics.coincidenceCount >= 3) {
+      pushFinding('P2', 'S09_COINCIDENCE_DENSE', `单章高频出现“恰好/碰巧”等巧合词（共${metrics.coincidenceCount}次）`, 0, '', '核查是否靠巧合推动关键剧情：巧合宜用来制造麻烦，脱困与机缘须改为前文铺垫或主动谋划');
     }
   }
 

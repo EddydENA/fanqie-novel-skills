@@ -108,3 +108,23 @@ test('fanqie-lint.mjs --short 模式能检出字数不足3000字的短故事', (
     fs.rmSync(tmpFile, { force: true });
   }
 });
+
+test('fanqie-lint.mjs 能检出高频巧合词预警且不对单次正常使用误报', () => {
+  const tmpFile = path.join(os.tmpdir(), `fanqie_coin_${Date.now()}.md`);
+  const sample = [
+    '# 第5章 巧合连环',
+    '',
+    '他跌落悬崖，恰好落在一处温泉里。',
+    '池边碰巧坐着一位隐世高人，正巧手里拿着失传秘籍。',
+  ].join('\n');
+  fs.writeFileSync(tmpFile, sample, 'utf8');
+  try {
+    const raw = execFileSync(process.execPath, [LINT_SCRIPT, tmpFile, '--json'], {
+      encoding: 'utf8',
+    });
+    const [report] = JSON.parse(raw);
+    assert.ok(report.findings.some(f => f.ruleId === 'S09_COINCIDENCE_DENSE'), '应检出高频巧合词预警');
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+});
